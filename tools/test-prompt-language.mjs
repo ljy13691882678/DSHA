@@ -117,6 +117,10 @@ const SCREEN_CONSTRAINTS = [
   ['vscreen-cancel-unknown', 'vscreen', '可能丢失回执，不证明动作或 launch 未执行'],
   ['vscreen-markers-no-replay', 'vscreen', 'executionUnknown、noReplay、targetChangedAfterExecution、runChangedAfterExecution 一律不自动重放'],
   ['vscreen-no-auto-recreate', 'vscreen', 'cleanupPending、CLOSE_UNKNOWN、START_UNKNOWN、DISCONNECTED 不是自动重建的许可'],
+  ['vscreen-sensitive-handoff', 'vscreen', 'error=SENSITIVE_SCREEN_HANDOFF'],
+  ['vscreen-sensitive-not-sent', 'vscreen', '动作未发送（state=NOT_SENT），不要重试、不要换屏或换工具'],
+  ['vscreen-sensitive-resume', 'vscreen', '用户恢复后先重新 see，绝不重放上一动作'],
+  ['vscreen-password-hard-block', 'vscreen', 'PASSWORD_INPUT_UNAVAILABLE 是密码文本读写硬阻断，确认也不会解除'],
   // T35 新增：观察失败的 nextAction、待清理 Core 与旋转（在 T35 分支之上合并）
   ['vscreen-follow-next-action', 'vscreen', '只读观察失败按回复的 nextAction 处理（WAIT_AND_SEE_AGAIN、REPORT_TO_USER、LAUNCH_APP_OR_WAIT、ENABLE_ACCESSIBILITY）'],
   ['vscreen-observe-failure-safe', 'vscreen', '重新观察安全，也不代表任何动作已执行'],
@@ -140,10 +144,10 @@ const SCREEN_CONSTRAINTS = [
   ['vscreen-node-once', 'vscreen:android_vscreen_node', '不需要 frameSeq、不受像素帧率影响，nodeId 用一次即失效'],
   ['vscreen-close-identity', 'vscreen:android_vscreen_close', '仍有存活或待清理的 Core 时须传其 coreInstance'],
 ];
-// vscreen 含 T35 的 nextAction / 待清理 / 旋转规则（约 1135 字符），上限留少量余量。
+// Bound both current native surfaces, including sensitive-screen handoff and action observations.
 // The action-receipt observation contract adds 44 characters to the Android surface.
 // Keep a bounded budget; all prior constraints plus the new observations remain asserted.
-const SCREEN_LIMITS = { guide: 3000, android: 860, vscreen: 1200 };
+const SCREEN_LIMITS = { guide: 3000, android: 860, vscreen: 1500 };
 
 function mcpSurface(relative) {
   const file = path.join(root, 'app/src/main/assets/builtin-plugins', relative);
