@@ -156,7 +156,8 @@
     "runtime-fs",
     "session-compat",
     "web-integration",
-    "destructive-policy"
+    "destructive-policy",
+    "workbench"
   ],
   "sourceInputs": [
     "offline-rootfs.bin",
@@ -301,6 +302,21 @@
         "licenses/gson-LICENSE.txt",
         "licenses/proot-COPYING.txt",
         "licenses/snakeyaml-LICENSE.txt"
+      ]
+    },
+    {
+      "source": "app/src/main/java/com/deepseekharness/app/workbench/WorkbenchActivity.java",
+      "method": "WebViewAssetLoader and private .mjs bridge reader",
+      "contract": "Reviewed private asset-only workspace; complete offline UI and licensed responsive guide. No managed runtime install.",
+      "assets": [
+        "workbench/index.html",
+        "workbench/core.mjs",
+        "workbench/main.mjs",
+        "workbench/style.css",
+        "workbench/guidance/modern-web-guidance.json",
+        "workbench/guidance/LICENSE",
+        "workbench/guidance/THIRD_PARTY_NOTICES",
+        "workbench/guidance/NOTICE.md"
       ]
     }
   ],
