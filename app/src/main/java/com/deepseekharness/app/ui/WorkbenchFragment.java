@@ -20,42 +20,31 @@ public final class WorkbenchFragment extends Fragment {
   @Nullable
   @Override
   public View onCreateView(
-    @NonNull LayoutInflater inflater,
-    @Nullable ViewGroup parent,
-    @Nullable Bundle saved
-  ) {
+      @NonNull LayoutInflater inflater, @Nullable ViewGroup parent, @Nullable Bundle saved) {
     LinearLayout root = new LinearLayout(requireContext());
     root.setOrientation(LinearLayout.VERTICAL);
     int pad = Math.round(20 * getResources().getDisplayMetrics().density);
     root.setPadding(pad, pad, pad, pad);
     TextView title = new TextView(requireContext());
-    title.setText(
-      UiText.choose("Agent 工作区 · 预览版", "Agent workspace · preview")
-    );
+    title.setText(UiText.choose("Agent 工作区 · 预览版", "Agent workspace · preview"));
     title.setTextSize(23);
     root.addView(title);
     TextView description = new TextView(requireContext());
     description.setText(
-      UiText.choose(
-        "独立项目对话、目标与任务、系统和用户提示词、多模型子代理、TXT 与 Skills、目录自动存档及图片/视频接口。现有 DSH 对话仍在原 Web 页面中，本工作区使用独立会话存储。",
-        "Project conversations, goals, system/user prompts, multi-model agents, TXT/Skills, directory sync and media APIs. Existing DSH conversations remain in the original Web UI; this workspace uses independent session storage."
-      )
-    );
+        UiText.choose(
+            "独立项目对话、目标与任务、系统和用户提示词、多模型子代理、TXT 与 Skills、目录自动存档及图片/视频接口。现有 DSH 对话仍在原 Web 页面中，本工作区使用独立会话存储。",
+            "Project conversations, goals, system/user prompts, multi-model agents, TXT/Skills, directory sync and media APIs. Existing DSH conversations remain in the original Web UI; this workspace uses independent session storage."));
     description.setPadding(0, pad, 0, pad);
     root.addView(description);
     Button open = new Button(requireContext());
     open.setText(UiText.choose("打开 Agent 工作区", "Open Agent workspace"));
-    open.setOnClickListener(v ->
-      startActivity(new Intent(requireContext(), WorkbenchActivity.class))
-    );
+    open.setOnClickListener(
+        v -> startActivity(new Intent(requireContext(), WorkbenchActivity.class)));
     root.addView(open);
     Button device = new Button(requireContext());
-    device.setText(
-      UiText.choose("虚拟屏总控与预览", "Virtual screen and preview")
-    );
-    device.setOnClickListener(v ->
-      startActivity(new Intent(requireContext(), WorkbenchDeviceActivity.class))
-    );
+    device.setText(UiText.choose("虚拟屏总控与预览", "Virtual screen and preview"));
+    device.setOnClickListener(
+        v -> startActivity(new Intent(requireContext(), WorkbenchDeviceActivity.class)));
     root.addView(device);
     return root;
   }
