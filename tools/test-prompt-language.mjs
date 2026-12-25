@@ -141,7 +141,9 @@ const SCREEN_CONSTRAINTS = [
   ['vscreen-close-identity', 'vscreen:android_vscreen_close', '仍有存活或待清理的 Core 时须传其 coreInstance'],
 ];
 // vscreen 含 T35 的 nextAction / 待清理 / 旋转规则（约 1135 字符），上限留少量余量。
-const SCREEN_LIMITS = { guide: 3000, android: 800, vscreen: 1200 };
+// The action-receipt observation contract adds 44 characters to the Android surface.
+// Keep a bounded budget; all prior constraints plus the new observations remain asserted.
+const SCREEN_LIMITS = { guide: 3000, android: 860, vscreen: 1200 };
 
 function mcpSurface(relative) {
   const file = path.join(root, 'app/src/main/assets/builtin-plugins', relative);
