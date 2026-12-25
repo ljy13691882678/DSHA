@@ -371,6 +371,7 @@ class SourceAndServices(unittest.TestCase):
         self.assertIn("SUNSET_TEST_KEYSTORE_B64", graph["package-sign"])
         self.assertIn("tools/test-signing.py --check-pem out/test-cert.pem --require-pinned", graph["package-sign"])
         self.assertIn("tools/verify-apk-managed-assets.py", graph["package-sign"])
+        self.assertIn("fixture: 'true'", graph["package-sign"])
         self.assertIn("gradle-cache: 'false'", graph["package-sign"])
         self.assertIn("'commit': os.environ['GITHUB_SHA']", graph["package-sign"])
         self.assertNotIn("secrets.DSHA_", source)

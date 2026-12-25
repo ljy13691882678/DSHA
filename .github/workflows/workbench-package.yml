@@ -112,6 +112,7 @@ jobs:
       - uses: ./.github/actions/restore-handoff
         with:
           artifact: ${{ needs.inputs.outputs.artifact }}
+          fixture: 'true'
       - name: Build unsigned Standard test package
         run: |
           chmod +x gradlew
