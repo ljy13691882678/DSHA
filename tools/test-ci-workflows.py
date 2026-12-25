@@ -353,12 +353,32 @@ class SourceAndServices(unittest.TestCase):
         for path in WORKFLOWS.glob("*.yml"):
             source = path.read_text(encoding="utf-8")
             if path.name in ("release-production.yml", "release-official.yml",
-                             "test-package.yml", "test-package-variants.yml", "_node-test-packages.yml"):
+                             "test-package.yml", "workbench-package.yml", "test-package-variants.yml", "_node-test-packages.yml"):
                 continue
             with self.subTest(file=path.name):
                 self.assertNotIn("apksigner", source)
                 self.assertNotIn("secrets.", source)
                 self.assertNotIn("contents: write", source)
+
+    def test_workbench_package_keeps_test_only_signing_boundary(self):
+        source = text("workbench-package.yml")
+        graph = jobs(source)
+        self.assertEqual(set(graph), {"contracts", "inputs", "patch-chains", "unit", "lint", "package-sign"})
+        self.assertEqual(needs(graph["package-sign"]), {"contracts", "inputs", "patch-chains", "unit", "lint"})
+        self.assertIn("branches: [feat/agent-workspace-v3]", source)
+        self.assertIn("github.event_name == 'push' || inputs.run_unit_tests", graph["unit"])
+        self.assertIn("-Pdsha.sunsetTest=true -Pdsha.unsignedPackage=true", graph["package-sign"])
+        self.assertIn("SUNSET_TEST_KEYSTORE_B64", graph["package-sign"])
+        self.assertIn("tools/test-signing.py --check-pem out/test-cert.pem --require-pinned", graph["package-sign"])
+        self.assertIn("tools/verify-apk-managed-assets.py", graph["package-sign"])
+        self.assertIn("gradle-cache: 'false'", graph["package-sign"])
+        self.assertIn("'commit': os.environ['GITHUB_SHA']", graph["package-sign"])
+        self.assertNotIn("secrets.DSHA_", source)
+        self.assertNotIn("contents: write", source)
+        for name, block in graph.items():
+            if name != "package-sign":
+                self.assertNotIn("secrets.", block)
+                self.assertNotIn("apksigner", block)
 
     def test_test_package_variants_reuses_the_shared_signing_node(self):
         source = text("test-package-variants.yml")
