@@ -31,6 +31,7 @@ public class SettingsFragment extends Fragment {
     new TabOption("设备能力授权", "", DeviceGrantsFragment::new, R.drawable.ic_ui_shield),
     new TabOption("任务状态上岛", "", IslandFragment::new, R.drawable.ic_ui2_box),
     new TabOption("GitHub 登录", "", GitHubLoginFragment::new, R.drawable.ic_ui_link),
+    new TabOption("Agent 工作区", "", WorkbenchFragment::new, R.drawable.ic_terminal),
   };
 
   private static final String STATE_SELECTED = "settings_selected";

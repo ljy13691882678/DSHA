@@ -65,6 +65,21 @@ public final class VirtualScreenOverlayController {
   }
 
   /** 虚拟识屏页上的开关：开启时缺权限就去系统设置，授权回来后由页面恢复时补上。 */
+  /** 显式设置悬浮预览；隐藏只释放预览租约，不停止虚拟显示。 */
+  public void setVisible(android.app.Activity from, boolean visible) {
+    VirtualScreenPreviews.assertMain();
+    Context app = app();
+    if (app == null) return;
+    if (!visible) {
+      prefs(app).edit().putBoolean(KEY_ENABLED, false).apply();
+      hide();
+    } else if (!enabled()) {
+      toggle(from);
+    } else {
+      restore();
+    }
+  }
+
   public void toggle(android.app.Activity from) {
     VirtualScreenPreviews.assertMain();
     Context app = app();

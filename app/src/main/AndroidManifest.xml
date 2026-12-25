@@ -68,6 +68,9 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@style/Theme.DeepseekHarness">
 
+        <activity android:name=".workbench.WorkbenchActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <activity android:name=".assistant.AssistantActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".assistant.AssistantVoiceActivity" android:exported="false" />
@@ -268,6 +271,7 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+        <activity android:name=".ui.WorkbenchDeviceActivity" android:exported="false" />
     </application>
 
 </manifest>

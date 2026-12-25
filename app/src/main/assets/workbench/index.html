@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';script-src 'self';style-src 'self';connect-src 'none';img-src 'self' data: https: blob:;media-src https: blob: data:;frame-src 'none';object-src 'none';base-uri 'none';form-action 'none'"
+    />
+    <title>DSHA Agent 工作区</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <button id="menu" aria-label="工作区菜单">☰</button>
+      <div>
+        <h1>DSHA <small>Agent 工作区</small></h1>
+        <p id="status">正在读取本机数据…</p>
+      </div>
+      <button id="new" aria-label="新对话">＋</button>
+    </header>
+    <nav id="tabs" aria-label="工作区栏目">
+      <button data-page="chat">对话</button
+      ><button data-page="goals">目标 / 任务</button
+      ><button data-page="agents">子代理</button
+      ><button data-page="more">更多</button>
+    </nav>
+    <main id="content"></main>
+    <section id="composer">
+      <textarea
+        id="message"
+        placeholder="说说目标，或直接安排任务…"
+        aria-label="对话消息"
+        rows="2"
+      ></textarea>
+      <div>
+        <button data-action="importDoc">＋ TXT</button
+        ><button data-action="recommend" id="model-chip">自动推荐</button
+        ><button data-action="context" id="context-chip">上下文</button
+        ><button id="send">发送 ↑</button>
+      </div>
+    </section>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <header>
+        <h2 id="modal-title"></h2>
+        <button id="close" aria-label="关闭">×</button>
+      </header>
+      <div id="modal-body"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="main.mjs"></script>
+  </body>
+</html>

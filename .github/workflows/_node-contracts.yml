@@ -24,6 +24,7 @@ jobs:
       - uses: ./.github/actions/setup-toolchain
       - name: Verify checked-in contracts
         run: |
+          node --test tools/tests/workbench.test.mjs
           python3 tools/prepare-runtime-tools.py --check
           python3 tools/verify-runtime-descriptor-source.py
           python3 tools/generate-third-party-notices.py --check
