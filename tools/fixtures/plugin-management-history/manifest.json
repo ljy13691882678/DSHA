@@ -6,7 +6,7 @@
   "recipes": [
     {
       "asset": "plugin-manager-policy-patch.json",
-      "sha256": "28ccfee8faa65168b5b594b35bf970314dcf8b38e04d46e33df7fd045a451031"
+      "sha256": "20ce3995e3621bc3e67ad4ec9b623c36265ac5cf179697bfea909ade797a7dae"
     },
     {
       "asset": "retired-market-catalog-patch.json",
