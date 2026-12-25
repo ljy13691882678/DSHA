@@ -22,10 +22,9 @@ import runtime_stable_patches
 ROOT = Path(__file__).resolve().parents[1]
 WORKER = 'plugin-bundle-proof-workers-patch.json'
 OLD_RECIPE_SHA = '466c61d0fc0d180cd4828fb981a0851cf1721ced023163cf7e17469e1144b681'
-# 模块字节随内置 DSH 上游与前序配方变化：build193（rc.3）时为 9f47fda9… / c1072ef0…，
-# 当前按 0.2.1-rc.5 canonical 与现行前序链重算。配方夹具本身（OLD_RECIPE_SHA）不变。
-OLD_MODULE_SHA = '8043321a15a77b0559a03165b253bf366ea04abc4397a808828d083e9c5d87ea'
-PRE_WORKER_SHA = '1eb661c0f36bcc5dcf47570f0c09ae26215bcf449031f218bc32bf6dc98a3d85'
+# Pin the real retained historical source independently of the current rc1 tree.
+OLD_MODULE_SHA = '9f47fda97820a06f33a29f5b5903412c91e3f5f7873c064f1ab18fe91b8657ca'
+PRE_WORKER_SHA = 'c1072ef0368c7d352cdba9535b240c5c5b9691c5fcab0e4a2fc44104a9db0714'
 MANAGER = '@deepseek-ai/dsh-plugin-manager/lib/index.js'
 NEW_RECIPES = {WORKER, 'plugin-inventory-management-patch.json',
                'plugin-manager-management-probe-patch.json',
@@ -89,7 +88,7 @@ public final class PluginManagementChainFixture {
       if (name.equals("@deepseek-ai/dsh-plugin-manager/lib/index.js")) {
         String pre=Files.readString(module.resolve("pre-worker.js")),old=Files.readString(module.resolve("old-worker.js"));
         var historical=chain(module,"historical-chain");
-        require(ManagedPatchChain.apply(canonical,historical,()->{throw new AssertionError("old fresh restored");}).equals(old),"historical V1 module identity");
+        require(ManagedPatchChain.apply(Files.readString(module.resolve("historical-canonical.js")),historical,()->{throw new AssertionError("old fresh restored");}).equals(old),"historical V1 module identity");
         mustFail(old,historical,old,"PATCH_CHAIN_MISMATCH");
         restores.set(0);
         require(ManagedPatchChain.apply(pre,chain,()->{restores.incrementAndGet();return expected;}).equals(expected),"pre-worker upgrade differs");
@@ -177,16 +176,27 @@ def main():
             worker_rows = [row for row in chain if row[0] == WORKER]
             required_marker = 'DSHA_PLUGIN_BUNDLE_READ_WORKERS_V1' if args.expect_broken_current else 'DSHA_PLUGIN_BUNDLE_READ_WORKERS_V2'
             assert len(worker_rows) == 1 and worker_rows[0][2] == [required_marker], 'worker registry must identify the exact admitted generation'
-            # This pinned historical pre-worker proof predates the later argv
-            # routing repair. Keep the old bytes/hash; current-chain upgrade
-            # below still has to migrate them through the new recipe.
+            # Current pre-worker admission and actual historical V1 are distinct
+            # source generations. Never relabel rc1 bytes as a historical module.
             pre_chain = [row for row in chain if row[0] not in {WORKER, 'plugin-pnpm-argv-patch.json'}]
             pre = runtime_stable_patches.apply(canonical, pre_chain)
-            assert sha(pre) == PRE_WORKER_SHA, 'pre-worker actual managed source identity'
+            history = source / 'tools/fixtures/plugin-management-history'
+            manifest = json.loads((history / 'manifest.json').read_text(encoding='utf-8'))
+            historical_canonical = (history / 'canonical.js').read_bytes()
+            assert sha(historical_canonical) == manifest['canonicalSha256'], 'historical canonical identity'
+            old_chain = []
+            for row in manifest['recipes']:
+                data = (history / row['asset']).read_bytes()
+                assert sha(data) == row['sha256'], 'historical recipe identity: ' + row['asset']
+                item = json.loads(data)
+                old_chain.append((row['asset'], [(p['before'], p['after']) for p in item['patches']], []))
+            historical_pre = runtime_stable_patches.apply(historical_canonical, old_chain)
+            assert sha(historical_pre) == PRE_WORKER_SHA == manifest['preWorkerSha256'], 'historical pre-worker identity'
             historical_row = (WORKER, [(item['before'], item['after']) for item in historical['patches']], ['DSHA_PLUGIN_BUNDLE_READ_WORKERS_V1'])
-            old_chain = pre_chain + [historical_row]
-            old = runtime_stable_patches.apply(canonical, old_chain)
-            assert sha(old) == OLD_MODULE_SHA, 'retained actual V1 managed module identity'
+            old_chain.append(historical_row)
+            old = runtime_stable_patches.apply(historical_canonical, old_chain)
+            assert sha(old) == OLD_MODULE_SHA == manifest['oldModuleSha256'], 'retained actual V1 managed module identity'
+            (directory / 'historical-canonical.js').write_bytes(historical_canonical)
             (directory / 'pre-worker.js').write_bytes(pre)
             (directory / 'old-worker.js').write_bytes(old)
             write_chain(directory / 'historical-chain', old_chain)

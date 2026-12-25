@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "source": "https://registry.npmjs.org/@deepseek-ai/dsh-plugin-manager/-/dsh-plugin-manager-0.2.1-rc.5.tgz",
+  "recipesSource": "https://github.com/ljy13691882678/DSHA/tree/c750348a4d4b18edcb165a93b4ca66403b040b4c/app/src/main/assets",
+  "canonicalSha256": "1b8bf9eb266d7b3b7f899175e3f435c89ed8baa8aabc677212759f8c6cd23132",
+  "recipes": [
+    {
+      "asset": "plugin-manager-policy-patch.json",
+      "sha256": "28ccfee8faa65168b5b594b35bf970314dcf8b38e04d46e33df7fd045a451031"
+    },
+    {
+      "asset": "retired-market-catalog-patch.json",
+      "sha256": "5716988a4e4c0a0ef2ae9d4f92525fdc9a5e9b54850dcc2cf6f21f4cca15c9de"
+    },
+    {
+      "asset": "auto-review-native-disabled-patch.json",
+      "sha256": "39c637bbd3039891813648402cf8a24e8450c5992fa5b9cfc0843d90259aabb9"
+    },
+    {
+      "asset": "plugin-manager-entries-patch.json",
+      "sha256": "80b42d6cf1a07c04d642c7262fe178180924b903b52adf5dad91fe6dd8c0c03c"
+    }
+  ],
+  "preWorkerSha256": "c1072ef0368c7d352cdba9535b240c5c5b9691c5fcab0e4a2fc44104a9db0714",
+  "oldModuleSha256": "9f47fda97820a06f33a29f5b5903412c91e3f5f7873c064f1ab18fe91b8657ca"
+}
